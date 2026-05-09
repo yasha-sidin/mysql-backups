@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: percona:8.0
+    container_name: mysql-backups-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: world
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./restore_tmp/extracted/world:/backup/world:ro
+
+  xtrabackup:
+    image: percona/percona-xtrabackup:8.0
+    working_dir: /work
+    volumes:
+      - ./:/work
+    entrypoint: [""]
+
+volumes:
+  mysql-data:
